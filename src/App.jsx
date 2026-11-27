@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, useEffect } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { countWords, formatWordCount } from './utils/wordCount'
 import { signIn, signUp, signOut, getUser, dbSelect, dbInsert, dbUpdate, dbDelete, dbUpsert } from './lib/supabase'
 import { continueWriting, summarizeChapter, rephraseText, suggestNext, analyzeRelationships } from './lib/ai'
@@ -170,7 +170,7 @@ blockquote{border-left:3px solid #ccc;padding-left:1rem;color:#666;font-style:it
 @media print{body{margin:0}}</style></head><body>
 <h1>${projectName}</h1>
 ${list.map(ch => `<h2>${ch.title}</h2><div>${ch.content || ''}</div>`).join('')}
-<script>window.onload=()=>{window.print();window.onafterprint=()=>window.close()}<\/script>
+<script>window.onload=()=>{window.print();window.onafterprint=()=>window.close()}</script>
 </body></html>`)
   win.document.close()
 }
@@ -453,7 +453,7 @@ function Toolbar({ onFormat }) {
       </select>
       <div className="toolbar__sep"/>
       <button className="toolbar__btn" title="Heading" onClick={() => onFormat('heading')}>H</button>
-      <button className="toolbar__btn" title="Quote" onClick={() => onFormat('quote')}>"</button>
+      <button className="toolbar__btn" title="Quote" onClick={() => onFormat('quote')}>&ldquo;</button>
     </div>
   )
 }
@@ -785,6 +785,9 @@ function ChapterEditor({ chapter, chapters, projectName, onUpdate, focusMode, on
     if (el && el.innerHTML !== chapter.content) {
       el.innerHTML = chapter.content || ''
     }
+    // Only resync the DOM when switching chapters — re-running on every content
+    // change would reset the caret while the user types.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapter.id])
 
   useEffect(() => {
@@ -1233,6 +1236,8 @@ export default function App() {
       setAuthLoading(false)
       if (u) loadNovels(u)
     })
+    // Restore the session once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function enterGuest() {

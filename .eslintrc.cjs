@@ -13,7 +13,9 @@ module.exports = {
   plugins: ['react-refresh'],
   rules: {
     'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-    'no-unused-vars': 'warn',
-    'react/prop-types': 'warn',
+    'no-unused-vars': ['warn', { varsIgnorePattern: '^_', argsIgnorePattern: '^_', ignoreRestSiblings: true }],
+    // Props are documented by usage; runtime prop-types add noise without the
+    // safety of real types (a TypeScript migration is the planned upgrade).
+    'react/prop-types': 'off',
   },
 }
