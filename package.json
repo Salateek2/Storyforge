@@ -1,6 +1,7 @@
 {
   "name": "storyforge",
   "version": "0.1.0",
+  "license": "UNLICENSED",
   "description": "A web-based writing tool for fiction authors",
   "type": "module",
   "scripts": {
